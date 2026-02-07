@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mouvements & Forces – Révisions pour Anaëlle</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+font-family: ‘Nunito’, sans-serif;
+background: #f5f0ff;
+color: #2d2b3d;
+line-height: 1.75;
+}
+
+/* ═══ HERO ═══ */
+.hero {
+background: linear-gradient(135deg, #6c5ce7, #a29bfe, #74b9ff);
+color: white;
+text-align: center;
+padding: 60px 24px;
+}
+
+.hero-badge {
+display: inline-block;
+padding: 6px 18px;
+background: rgba(255,255,255,0.2);
+border-radius: 50px;
+font-size: 14px;
+font-weight: 700;
+letter-spacing: 1px;
+margin-bottom: 16px;
+}
+
+.hero h1 {
+font-size: 42px;
+font-weight: 900;
+line-height: 1.15;
+margin-bottom: 12px;
+}
+
+.hero p {
+font-size: 17px;
+opacity: 0.9;
+max-width: 520px;
+margin: 0 auto 28px;
+}
+
+.hero-nav {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+justify-content: center;
+}
+
+.hero-nav a {
+padding: 10px 20px;
+background: rgba(255,255,255,0.2);
+border-radius: 10px;
+color: white;
+text-decoration: none;
+font-weight: 700;
+font-size: 14px;
+transition: background 0.3s;
+}
+
+.hero-nav a:hover {
+background: rgba(255,255,255,0.35);
+}
+
+/* ═══ NAV ═══ */
+.sticky-nav {
+position: sticky;
+top: 0;
+z-index: 100;
+background: white;
+box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+padding: 10px 20px;
+display: flex;
+gap: 8px;
+overflow-x: auto;
+justify-content: center;
+}
+
+.sticky-nav a {
+color: #6c5ce7;
+text-decoration: none;
+font-size: 13px;
+font-weight: 700;
+padding: 6px 14px;
+border-radius: 8px;
+white-space: nowrap;
+transition: background 0.2s;
+}
+
+.sticky-nav a:hover { background: #f0ecff; }
+
+/* ═══ SECTIONS ═══ */
+.section {
+max-width: 860px;
+margin: 0 auto;
+padding: 50px 24px;
+}
+
+.section-label {
+font-size: 13px;
+color: #6c5ce7;
+text-transform: uppercase;
+letter-spacing: 3px;
+font-weight: 800;
+margin-bottom: 6px;
+}
+
+.section h2 {
+font-size: 30px;
+font-weight: 900;
+color: #2d2b3d;
+margin-bottom: 18px;
+}
+
+.section h3 {
+font-size: 20px;
+font-weight: 800;
+color: #6c5ce7;
+margin: 28px 0 14px;
+}
+
+.section p {
+margin-bottom: 12px;
+color: #4a4868;
+font-size: 16px;
+}
+
+/* ═══ CARDS ═══ */
+.card {
+background: white;
+border-radius: 16px;
+padding: 24px;
+margin: 18px 0;
+box-shadow: 0 2px 12px rgba(108,92,231,0.08);
+}
+
+.card-retenir {
+border-left: 5px solid #6c5ce7;
+background: linear-gradient(135deg, #f0ecff, white);
+}
+
+.card-retenir .tag {
+display: inline-block;
+background: #6c5ce7;
+color: white;
+font-size: 12px;
+font-weight: 800;
+padding: 4px 14px;
+border-radius: 6px;
+margin-bottom: 12px;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+.card-formule {
+border-left: 5px solid #00cec9;
+background: linear-gradient(135deg, #e8fffe, white);
+text-align: center;
+}
+
+.formule {
+font-family: monospace;
+font-size: 22px;
+color: #00897b;
+margin: 12px 0;
+padding: 14px 24px;
+background: #e0f7f5;
+border-radius: 10px;
+display: inline-block;
+font-weight: 700;
+}
+
+.card-attention {
+border-left: 5px solid #fdcb6e;
+background: linear-gradient(135deg, #fffbee, white);
+}
+
+.card-attention .tag {
+display: inline-block;
+background: #fdcb6e;
+color: #5a4700;
+font-size: 12px;
+font-weight: 800;
+padding: 4px 14px;
+border-radius: 6px;
+margin-bottom: 12px;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+
+/* ═══ DEF ITEMS ═══ */
+.def-grid { display: grid; gap: 12px; margin: 18px 0; }
+
+.def-item {
+display: flex;
+gap: 14px;
+align-items: flex-start;
+padding: 16px;
+background: white;
+border-radius: 12px;
+box-shadow: 0 2px 8px rgba(108,92,231,0.07);
+}
+
+.def-icon {
+width: 44px; height: 44px;
+min-width: 44px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: #f0ecff;
+border-radius: 10px;
+font-size: 20px;
+}
+
+.def-item strong { color: #6c5ce7; display: block; margin-bottom: 2px; font-size: 15px; }
+.def-item p { margin: 0; font-size: 14px; color: #5a587a; }
+
+/* ═══ FLASHCARDS ═══ */
+.flashcard-container {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 14px;
+margin: 18px 0;
+}
+
+.flashcard {
+perspective: 1000px;
+height: 190px;
+cursor: pointer;
+}
+
+.flashcard-inner {
+position: relative;
+width: 100%; height: 100%;
+transition: transform 0.6s;
+transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+
+.flashcard-front, .flashcard-back {
+position: absolute;
+width: 100%; height: 100%;
+backface-visibility: hidden;
+border-radius: 14px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 20px;
+text-align: center;
+}
+
+.flashcard-front {
+background: white;
+box-shadow: 0 3px 15px rgba(108,92,231,0.1);
+border: 2px solid #e8e4f8;
+}
+
+.flashcard-front::after {
+content: ‘👆 Clique pour voir’;
+font-size: 12px;
+color: #a0a0b8;
+position: absolute;
+bottom: 12px;
+}
+
+.flashcard-front h4 { font-size: 16px; color: #6c5ce7; font-weight: 700; }
+
+.flashcard-back {
+background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+transform: rotateY(180deg);
+color: white;
+font-size: 14px;
+line-height: 1.6;
+font-weight: 600;
+}
+
+/* ═══ TABLES ═══ */
+.recap-table {
+width: 100%;
+border-collapse: collapse;
+margin: 18px 0;
+font-size: 14px;
+background: white;
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 2px 8px rgba(108,92,231,0.07);
+}
+
+.recap-table th {
+background: #6c5ce7;
+color: white;
+padding: 12px 16px;
+text-align: left;
+font-weight: 700;
+}
+
+.recap-table td {
+padding: 12px 16px;
+border-bottom: 1px solid #f0ecff;
+color: #4a4868;
+}
+
+.recap-table tr:hover td { background: #faf8ff; }
+
+/* ═══ CHRONO SIM ═══ */
+.chrono-sim {
+background: white;
+border-radius: 16px;
+padding: 24px;
+margin: 18px 0;
+box-shadow: 0 2px 12px rgba(108,92,231,0.08);
+}
+
+.chrono-canvas {
+width: 100%;
+height: 120px;
+background: #2d2b3d;
+border-radius: 12px;
+position: relative;
+overflow: hidden;
+margin: 14px 0;
+}
+
+.chrono-ball {
+width: 18px; height: 18px;
+background: #00cec9;
+border-radius: 50%;
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+left: 20px;
+box-shadow: 0 0 12px rgba(0,206,201,0.6);
+}
+
+.chrono-trail {
+position: absolute;
+width: 10px; height: 10px;
+background: rgba(0,206,201,0.5);
+border-radius: 50%;
+top: 50%;
+transform: translateY(-50%);
+}
+
+.chrono-controls {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin-top: 14px;
+}
+
+.chrono-btn {
+padding: 10px 18px;
+border-radius: 10px;
+border: 2px solid #e8e4f8;
+background: white;
+color: #6c5ce7;
+cursor: pointer;
+font-family: ‘Nunito’, sans-serif;
+font-weight: 700;
+font-size: 14px;
+transition: all 0.2s;
+}
+
+.chrono-btn:hover { border-color: #6c5ce7; background: #f0ecff; }
+.chrono-btn.active { background: #6c5ce7; color: white; border-color: #6c5ce7; }
+
+.chrono-result {
+margin-top: 14px;
+padding: 14px;
+background: #f0ecff;
+border-radius: 10px;
+font-size: 14px;
+color: #4a4868;
+min-height: 48px;
+}
+
+/* ═══ SCHEMA ═══ */
+.interactive-schema {
+background: white;
+border-radius: 16px;
+padding: 24px;
+margin: 18px 0;
+box-shadow: 0 2px 12px rgba(108,92,231,0.08);
+}
+
+.schema-svg-container {
+width: 100%;
+display: flex;
+justify-content: center;
+margin: 14px 0;
+}
+
+.force-label { cursor: pointer; }
+.force-label:hover { filter: brightness(1.2); }
+
+.schema-info {
+padding: 14px;
+background: #f0ecff;
+border-radius: 10px;
+font-size: 14px;
+color: #4a4868;
+min-height: 55px;
+}
+
+/* ═══ QUIZ ═══ */
+.quiz-block {
+background: white;
+border-radius: 16px;
+padding: 28px;
+margin: 18px 0;
+box-shadow: 0 2px 12px rgba(108,92,231,0.08);
+}
+
+.quiz-block h4 { font-size: 18px; color: #2d2b3d; margin-bottom: 4px; }
+.quiz-block .quiz-subtitle { color: #8b8da3; font-size: 14px; margin-bottom: 16px; }
+
+.quiz-progress { display: flex; gap: 5px; margin-bottom: 18px; }
+
+.quiz-progress .pip {
+flex: 1;
+height: 5px;
+background: #e8e4f8;
+border-radius: 3px;
+transition: background 0.3s;
+}
+
+.quiz-progress .pip.done { background: #00b894; }
+.quiz-progress .pip.wrong { background: #e17055; }
+.quiz-progress .pip.active { background: #6c5ce7; }
+
+.quiz-question {
+font-size: 16px;
+font-weight: 700;
+color: #2d2b3d;
+margin-bottom: 14px;
+min-height: 40px;
+}
+
+.quiz-options { display: grid; gap: 10px; margin-bottom: 12px; }
+
+.quiz-option {
+padding: 14px 18px;
+background: #faf8ff;
+border: 2px solid #e8e4f8;
+border-radius: 12px;
+cursor: pointer;
+transition: all 0.2s;
+font-size: 15px;
+text-align: left;
+color: #2d2b3d;
+font-family: ‘Nunito’, sans-serif;
+font-weight: 600;
+width: 100%;
+}
+
+.quiz-option:hover:not(:disabled) {
+background: #f0ecff;
+border-color: #6c5ce7;
+}
+
+.quiz-option.correct {
+background: #e6f9f1 !important;
+border-color: #00b894 !important;
+color: #00806b !important;
+}
+
+.quiz-option.wrong {
+background: #fde8e2 !important;
+border-color: #e17055 !important;
+color: #c0392b !important;
+}
+
+.quiz-option:disabled { cursor: default; }
+
+.quiz-feedback {
+padding: 14px;
+border-radius: 10px;
+margin-top: 12px;
+font-size: 14px;
+display: none;
+line-height: 1.6;
+font-weight: 600;
+}
+
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct-fb { background: #e6f9f1; color: #00806b; border: 1px solid #b2e8d6; }
+.quiz-feedback.wrong-fb { background: #fde8e2; color: #c0392b; border: 1px solid #f5c6b8; }
+
+.quiz-next {
+display: none;
+margin-top: 14px;
+padding: 10px 24px;
+background: #6c5ce7;
+color: white;
+border: none;
+border-radius: 10px;
+cursor: pointer;
+font-family: ‘Nunito’, sans-serif;
+font-size: 15px;
+font-weight: 700;
+}
+
+.quiz-next:hover { background: #5a4bd1; }
+.quiz-next.show { display: inline-block; }
+
+.quiz-score {
+text-align: center;
+padding: 30px;
+display: none;
+}
+
+.quiz-score.show { display: block; }
+
+.quiz-score .score-number {
+font-size: 52px;
+font-weight: 900;
+color: #6c5ce7;
+}
+
+.quiz-score p { color: #4a4868; font-size: 16px; margin-top: 8px; }
+
+.quiz-restart {
+margin-top: 16px;
+padding: 10px 24px;
+background: #6c5ce7;
+color: white;
+border: none;
+border-radius: 10px;
+cursor: pointer;
+font-family: ‘Nunito’, sans-serif;
+font-size: 15px;
+font-weight: 700;
+}
+
+/* ═══ MATCH GAME ═══ */
+.match-game {
+background: white;
+border-radius: 16px;
+padding: 24px;
+margin: 18px 0;
+box-shadow: 0 2px 12px rgba(108,92,231,0.08);
+}
+
+.match-pairs {
+display: grid;
+grid-template-columns: 1fr auto 1fr;
+gap: 10px;
+align-items: center;
+margin: 14px 0;
+}
+
+.match-left, .match-right { display: flex; flex-direction: column; gap: 10px; }
+.match-arrow { color: #b0aec8; font-size: 22px; text-align: center; }
+
+.match-item {
+padding: 12px 14px;
+border-radius: 10px;
+font-size: 13px;
+text-align: center;
+cursor: pointer;
+transition: all 0.2s;
+font-weight: 700;
+}
+
+.match-item-left {
+background: #f0ecff;
+border: 2px solid #d5cff0;
+color: #6c5ce7;
+}
+
+.match-item-right {
+background: #e8fffe;
+border: 2px solid #b2f0ec;
+color: #00897b;
+}
+
+.match-item.selected {
+transform: scale(1.04);
+box-shadow: 0 4px 15px rgba(108,92,231,0.2);
+}
+
+.match-item.matched-ok {
+background: #e6f9f1 !important;
+border-color: #00b894 !important;
+color: #00806b !important;
+pointer-events: none;
+}
+
+.match-item.matched-fail { animation: shake 0.35s; }
+
+@keyframes shake {
+0%,100% { transform: translateX(0); }
+25% { transform: translateX(-6px); }
+75% { transform: translateX(6px); }
+}
+
+.match-score { margin-top: 14px; font-size: 15px; color: #4a4868; font-weight: 700; }
+
+/* ═══ DETAILS (corrections) ═══ */
+details {
+margin-top: 14px;
+}
+
+details summary {
+cursor: pointer;
+color: #00897b;
+font-weight: 700;
+padding: 8px 0;
+font-size: 15px;
+}
+
+details > div {
+padding: 16px;
+background: #e8fffe;
+border-radius: 10px;
+margin-top: 6px;
+font-size: 15px;
+color: #2d4a46;
+line-height: 1.8;
+}
+
+/* ═══ SEPARATOR ═══ */
+.sep {
+width: 60px; height: 4px;
+background: linear-gradient(90deg, #6c5ce7, #00cec9);
+border-radius: 2px;
+margin: 0 auto;
+}
+
+/* ═══ FOOTER ═══ */
+.footer {
+text-align: center;
+padding: 40px 24px;
+color: #8b8da3;
+font-size: 15px;
+font-weight: 700;
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 600px) {
+.hero h1 { font-size: 28px; }
+.section { padding: 30px 16px; }
+.section h2 { font-size: 24px; }
+.flashcard-container { grid-template-columns: 1fr; }
+.match-pairs { grid-template-columns: 1fr; }
+.match-arrow { transform: rotate(90deg); }
+}
+
+html { scroll-behavior: smooth; }
+</style>
+
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+
+<div class="hero">
+  <span class="hero-badge">Physique-Chimie · Seconde · Pour Anaëlle 🌟</span>
+  <h1>Mouvements<br>& Forces</h1>
+  <p>Anaëlle, voici ton cours interactif pour préparer ton contrôle. Flashcards, quiz, simulateur et exercices corrigés !</p>
+  <div class="hero-nav">
+    <a href="#referentiel">📍 Référentiel</a>
+    <a href="#mouvement">🚀 Mouvement</a>
+    <a href="#vitesse">⚡ Vitesse</a>
+    <a href="#forces">💪 Forces</a>
+    <a href="#inertie">🧊 Inertie</a>
+    <a href="#quiz1">🧠 Quiz</a>
+    <a href="#exercices">📝 Exercices</a>
+  </div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+
+<nav class="sticky-nav">
+  <a href="#referentiel">Référentiel</a>
+  <a href="#mouvement">Mouvement</a>
+  <a href="#vitesse">Vitesse</a>
+  <a href="#forces">Forces</a>
+  <a href="#inertie">Inertie</a>
+  <a href="#quiz1">Quiz</a>
+  <a href="#exercices">Exercices</a>
+</nav>
+
+<!-- ═══ I. REFERENTIEL ═══ -->
+
+<section class="section" id="referentiel">
+  <div class="section-label">● Partie I</div>
+  <h2>Le Référentiel</h2>
+
+  <p>Avant de pouvoir décrire le mouvement d'un objet, il faut d'abord se poser une question fondamentale : <strong style="color:#6c5ce7">par rapport à quoi est-ce que je regarde ?</strong> C'est la notion de référentiel.</p>
+
+  <div class="card card-retenir">
+    <span class="tag">À RETENIR</span>
+    <p><strong style="color:#2d2b3d">Référentiel :</strong> objet de référence par rapport auquel on étudie le mouvement d'un système. On lui associe une échelle spatiale (pour repérer la position) et une échelle temporelle (pour mesurer les durées).</p>
+    <p style="margin-top:10px"><strong style="color:#2d2b3d">Trajectoire :</strong> ensemble des positions successives d'un point dans un référentiel donné.</p>
+  </div>
+
+  <h3>🎯 Le mouvement dépend du référentiel</h3>
+  <p>Imagine que tu es dans un bus. Pour le passager assis à côté de toi, tu es <strong>immobile</strong>. Mais pour une personne sur le trottoir, tu es <strong>en mouvement</strong> ! Le mouvement dépend toujours du référentiel choisi.</p>
+
+  <div class="card card-attention">
+    <span class="tag">⚠️ ATTENTION</span>
+    <p>Les échelles spatiales et temporelles doivent être <strong>adaptées</strong> au système étudié. On n'étudie pas le mouvement des continents (millions d'années) avec les mêmes outils que le mouvement d'un nageur (quelques secondes).</p>
+  </div>
+
+  <h3>🃏 Flashcards – Clique pour réviser</h3>
+  <div class="flashcard-container">
+    <div class="flashcard" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><h4>Qu'est-ce qu'un référentiel ?</h4></div>
+        <div class="flashcard-back">Un objet de référence par rapport auquel on étudie le mouvement, avec une échelle spatiale et temporelle.</div>
+      </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><h4>Qu'est-ce qu'une trajectoire ?</h4></div>
+        <div class="flashcard-back">L'ensemble des positions successives d'un point dans un référentiel donné.</div>
+      </div>
+    </div>
+    <div class="flashcard" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><h4>Le mouvement est-il absolu ?</h4></div>
+        <div class="flashcard-back">Non ! Le mouvement dépend du référentiel choisi. Un objet peut être immobile dans un référentiel et en mouvement dans un autre.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ II. MOUVEMENT ═══ -->
+
+<section class="section" id="mouvement">
+  <div class="section-label">● Partie II</div>
+  <h2>Décrire un mouvement</h2>
+
+  <p>Pour décrire un mouvement de façon complète, il faut donner <strong style="color:#6c5ce7">4 informations</strong> :</p>
+
+  <div class="def-grid">
+    <div class="def-item"><div class="def-icon">1️⃣</div><div><strong>Le référentiel</strong><p>Par rapport à quoi on étudie le mouvement</p></div></div>
+    <div class="def-item"><div class="def-icon">2️⃣</div><div><strong>Le système</strong><p>L'objet qu'on étudie</p></div></div>
+    <div class="def-item"><div class="def-icon">3️⃣</div><div><strong>La trajectoire</strong><p>Rectiligne, circulaire ou curviligne</p></div></div>
+    <div class="def-item"><div class="def-icon">4️⃣</div><div><strong>L'évolution de la vitesse</strong><p>Uniforme, accéléré ou ralenti</p></div></div>
+  </div>
+
+  <h3>📐 Les types de trajectoire</h3>
+  <table class="recap-table">
+    <tr><th>Type</th><th>Forme</th><th>Exemple</th></tr>
+    <tr><td><strong style="color:#6c5ce7">Rectiligne</strong></td><td>Ligne droite</td><td>Voiture sur autoroute droite</td></tr>
+    <tr><td><strong style="color:#6c5ce7">Circulaire</strong></td><td>Cercle ou arc de cercle</td><td>Aiguille d'une horloge</td></tr>
+    <tr><td><strong style="color:#6c5ce7">Curviligne</strong></td><td>Courbe quelconque</td><td>Ballon lancé en l'air</td></tr>
+  </table>
+
+  <h3>📈 L'évolution de la vitesse</h3>
+  <table class="recap-table">
+    <tr><th>Type</th><th>Vitesse</th><th>Chronophotographie</th></tr>
+    <tr><td><strong style="color:#00897b">Uniforme</strong></td><td>Constante</td><td>Points régulièrement espacés</td></tr>
+    <tr><td><strong style="color:#00897b">Accéléré</strong></td><td>Augmente</td><td>Points de + en + espacés</td></tr>
+    <tr><td><strong style="color:#00897b">Ralenti</strong></td><td>Diminue</td><td>Points de + en + rapprochés</td></tr>
+  </table>
+
+  <h3>🔬 Simulateur de chronophotographie</h3>
+  <div class="chrono-sim">
+    <p style="font-size:14px;color:#8b8da3;margin-bottom:8px">Clique sur un type de mouvement pour voir la chronophotographie :</p>
+    <div class="chrono-canvas" id="chronoCanvas">
+      <div class="chrono-ball" id="chronoBall"></div>
+    </div>
+    <div class="chrono-controls">
+      <button class="chrono-btn" onclick="runChrono('uniforme', this)">▶ Rectiligne uniforme</button>
+      <button class="chrono-btn" onclick="runChrono('accelere', this)">▶ Rectiligne accéléré</button>
+      <button class="chrono-btn" onclick="runChrono('ralenti', this)">▶ Rectiligne ralenti</button>
+    </div>
+    <div class="chrono-result" id="chronoResult">
+      👆 Choisis un mouvement ci-dessus pour voir la chronophotographie. Observe l'espacement entre les points !
+    </div>
+  </div>
+
+  <div class="card card-retenir">
+    <span class="tag">À RETENIR</span>
+    <p><strong style="color:#2d2b3d">La chronophotographie</strong> montre les positions successives d'un objet prises à intervalles de temps réguliers sur une même image.</p>
+    <p style="margin-top:8px">On modélise souvent l'objet par son <strong style="color:#6c5ce7">centre de gravité G</strong>, mais on perd alors des informations sur le mouvement réel de l'ensemble de l'objet.</p>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ III. VITESSE ═══ -->
+
+<section class="section" id="vitesse">
+  <div class="section-label">● Partie III</div>
+  <h2>La Vitesse</h2>
+
+  <h3>📊 Vitesse moyenne</h3>
+  <div class="card card-formule">
+    <p style="color:#2d2b3d;font-weight:700;margin-bottom:6px">Formule de la vitesse moyenne</p>
+    <div class="formule">v = d / Δt</div>
+    <p style="font-size:13px;margin-top:8px;color:#4a4868">
+      v : vitesse moyenne (m/s) · d : distance parcourue (m) · Δt : durée (s)
+    </p>
+  </div>
+
+  <div class="card card-attention">
+    <span class="tag">⚠️ CONVERSION</span>
+    <p>Pour convertir des <strong>m/s en km/h</strong> → multiplier par <strong style="color:#00897b">3,6</strong><br>
+    Pour convertir des <strong>km/h en m/s</strong> → diviser par <strong style="color:#00897b">3,6</strong></p>
+  </div>
+
+  <h3>🎯 Vecteur vitesse instantanée</h3>
+  <p>En un point Gᵢ de la trajectoire, le vecteur vitesse instantanée est :</p>
+
+  <div class="card card-formule">
+    <div class="formule">v⃗ᵢ = G(i-1) G(i+1) / (2 × Δt)</div>
+    <p style="font-size:13px;margin-top:8px;color:#4a4868">On prend le point d'avant et le point d'après pour calculer la vitesse au point considéré.</p>
+  </div>
+
+  <p>Le vecteur vitesse a <strong style="color:#6c5ce7">4 caractéristiques</strong> :</p>
+  <div class="def-grid">
+    <div class="def-item"><div class="def-icon">📍</div><div><strong>Point d'application</strong><p>Le point Gᵢ considéré</p></div></div>
+    <div class="def-item"><div class="def-icon">↗️</div><div><strong>Direction</strong><p>Tangente à la trajectoire en Gᵢ</p></div></div>
+    <div class="def-item"><div class="def-icon">➡️</div><div><strong>Sens</strong><p>Celui du mouvement</p></div></div>
+    <div class="def-item"><div class="def-icon">📏</div><div><strong>Norme (valeur)</strong><p>Calculée avec la formule ci-dessus</p></div></div>
+  </div>
+
+  <div class="card card-retenir">
+    <span class="tag">MÉTHODE</span>
+    <p>Pour tracer le vecteur vitesse en Gᵢ :</p>
+    <p><strong>1.</strong> Trace la droite passant par G(i-1) et G(i+1) → c'est la <strong>direction</strong></p>
+    <p><strong>2.</strong> Le vecteur part de Gᵢ dans le <strong>sens du mouvement</strong></p>
+    <p><strong>3.</strong> Sa <strong>longueur</strong> dépend de la norme calculée et de l'échelle donnée</p>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ IV. FORCES ═══ -->
+
+<section class="section" id="forces">
+  <div class="section-label">● Partie IV</div>
+  <h2>Les Forces</h2>
+
+  <h3>🤜 Actions mécaniques</h3>
+  <p>Quand un objet agit sur un autre, on parle d'<strong style="color:#6c5ce7">action mécanique</strong>. Elle peut modifier la vitesse, la trajectoire ou déformer l'objet.</p>
+
+  <div class="def-grid">
+    <div class="def-item"><div class="def-icon">👆</div><div><strong>Action de contact</strong><p>L'objet qui agit touche le système (ex : pied sur ballon)</p></div></div>
+    <div class="def-item"><div class="def-icon">🧲</div><div><strong>Action à distance</strong><p>Pas de contact (ex : attraction terrestre = poids)</p></div></div>
+  </div>
+
+  <h3>🎯 Modéliser une force (4 caractéristiques)</h3>
+  <table class="recap-table">
+    <tr><th>Caractéristique</th><th>Description</th></tr>
+    <tr><td><strong style="color:#6c5ce7">Point d'application</strong></td><td>Contact → point de contact | Distance → centre de gravité G</td></tr>
+    <tr><td><strong style="color:#6c5ce7">Direction</strong></td><td>Verticale, horizontale, le long de...</td></tr>
+    <tr><td><strong style="color:#6c5ce7">Sens</strong></td><td>Vers le haut, le bas, à gauche...</td></tr>
+    <tr><td><strong style="color:#6c5ce7">Norme (intensité)</strong></td><td>Valeur en Newton (N), mesurée avec un dynamomètre</td></tr>
+  </table>
+
+  <h3>⚖️ Le Poids</h3>
+  <div class="card card-formule">
+    <p style="color:#2d2b3d;font-weight:700;margin-bottom:6px">Relation poids-masse</p>
+    <div class="formule">P = m × g</div>
+    <p style="font-size:13px;margin-top:8px;color:#4a4868">P : poids (N) · m : masse (kg) · g ≈ 9,81 N/kg sur Terre</p>
+  </div>
+
+  <h3>🌍 Force gravitationnelle</h3>
+  <div class="card card-formule">
+    <p style="color:#2d2b3d;font-weight:700;margin-bottom:6px">Loi de gravitation universelle</p>
+    <div class="formule">F = G × (mA × mB) / d²</div>
+    <p style="font-size:13px;margin-top:8px;color:#4a4868">G = 6,67 × 10⁻¹¹ N·m²·kg⁻² · mA, mB : masses (kg) · d : distance (m)</p>
+  </div>
+
+  <h3>🔄 Principe des actions réciproques</h3>
+  <div class="card card-retenir">
+    <span class="tag">À RETENIR</span>
+    <p>Quand 2 systèmes A et B sont en interaction, ils exercent l'un sur l'autre des <strong style="color:#6c5ce7">forces opposées</strong> :</p>
+    <div class="formule" style="font-size:20px;margin:14px auto;display:block;text-align:center">F⃗(A/B) = − F⃗(B/A)</div>
+    <p>Même direction, même norme, mais <strong style="color:#e17055">sens opposés</strong>.</p>
+  </div>
+
+  <h3>🖱️ Schéma interactif – Clique sur chaque force</h3>
+  <div class="interactive-schema">
+    <div class="schema-svg-container">
+      <svg width="360" height="260" viewBox="0 0 360 260">
+        <line x1="40" y1="200" x2="320" y2="200" stroke="#ccc" stroke-width="2"/>
+        <text x="330" y="205" fill="#999" font-size="12" font-family="Nunito">sol</text>
+        <line x1="60" y1="200" x2="50" y2="215" stroke="#ccc" stroke-width="1"/>
+        <line x1="100" y1="200" x2="90" y2="215" stroke="#ccc" stroke-width="1"/>
+        <line x1="140" y1="200" x2="130" y2="215" stroke="#ccc" stroke-width="1"/>
+        <line x1="180" y1="200" x2="170" y2="215" stroke="#ccc" stroke-width="1"/>
+        <line x1="220" y1="200" x2="210" y2="215" stroke="#ccc" stroke-width="1"/>
+        <line x1="260" y1="200" x2="250" y2="215" stroke="#ccc" stroke-width="1"/>
+        <line x1="300" y1="200" x2="290" y2="215" stroke="#ccc" stroke-width="1"/>
+        <rect x="140" y="140" width="80" height="60" rx="10" fill="#f0ecff" stroke="#6c5ce7" stroke-width="2"/>
+        <text x="180" y="176" text-anchor="middle" fill="#2d2b3d" font-size="14" font-weight="700" font-family="Nunito">Objet</text>
+        <circle cx="180" cy="170" r="3" fill="#6c5ce7"/>
+        <text x="190" y="168" fill="#6c5ce7" font-size="11" font-family="Nunito" font-weight="700">G</text>
+        <g class="force-label" onclick="showForceInfo('poids')">
+          <line x1="180" y1="170" x2="180" y2="250" stroke="#e17055" stroke-width="3"/>
+          <polygon points="175,245 185,245 180,255" fill="#e17055"/>
+          <text x="192" y="248" fill="#e17055" font-size="16" font-weight="800" font-family="Nunito">P⃗</text>
+        </g>
+        <g class="force-label" onclick="showForceInfo('reaction')">
+          <line x1="180" y1="140" x2="180" y2="75" stroke="#00b894" stroke-width="3"/>
+          <polygon points="175,80 185,80 180,70" fill="#00b894"/>
+          <text x="192" y="88" fill="#00b894" font-size="16" font-weight="800" font-family="Nunito">R⃗</text>
+        </g>
+        <g class="force-label" onclick="showForceInfo('frottement')">
+          <line x1="140" y1="170" x2="70" y2="170" stroke="#f39c12" stroke-width="3"/>
+          <polygon points="75,165 75,175 65,170" fill="#f39c12"/>
+          <text x="55" y="163" fill="#f39c12" font-size="16" font-weight="800" font-family="Nunito">f⃗</text>
+        </g>
+      </svg>
+    </div>
+    <div class="schema-info" id="forceInfo">
+      👆 Clique sur une force (<span style="color:#e17055;font-weight:700">P⃗</span>, <span style="color:#00b894;font-weight:700">R⃗</span> ou <span style="color:#f39c12;font-weight:700">f⃗</span>) pour voir ses caractéristiques !
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ V. INERTIE ═══ -->
+
+<section class="section" id="inertie">
+  <div class="section-label">● Partie V</div>
+  <h2>Principe d'Inertie</h2>
+
+  <div class="card card-retenir">
+    <span class="tag">À RETENIR – PRINCIPE D'INERTIE</span>
+    <p style="font-size:16px;color:#2d2b3d"><strong>Tout objet persévère dans son état de repos ou de mouvement rectiligne uniforme si les forces qui s'exercent sur lui se compensent.</strong></p>
+    <p style="margin-top:10px">Et réciproquement : si un corps est au repos ou en MRU, alors les forces se compensent.</p>
+  </div>
+
+  <h3>🔑 Comment l'utiliser ?</h3>
+  <div class="def-grid">
+    <div class="def-item">
+      <div class="def-icon" style="background:#e6f9f1">✅</div>
+      <div><strong style="color:#00b894">Les forces se compensent</strong>
+        <p>→ L'objet est au repos OU en mouvement rectiligne uniforme</p>
+      </div>
+    </div>
+    <div class="def-item">
+      <div class="def-icon" style="background:#fde8e2">❌</div>
+      <div><strong style="color:#e17055">Les forces NE se compensent PAS</strong>
+        <p>→ L'objet accélère, ralentit ou change de trajectoire</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-attention">
+    <span class="tag">⚠️ ATTENTION</span>
+    <p>Des forces se compensent lorsque la <strong>somme des vecteurs forces = vecteur nul</strong>. Elles ont même direction, même norme, mais des sens opposés.</p>
+  </div>
+
+  <h3>📋 La méthode pour le contrôle</h3>
+  <div class="def-grid">
+    <div class="def-item"><div class="def-icon">1️⃣</div><div><strong>Donner le référentiel</strong><p>Ex : référentiel terrestre</p></div></div>
+    <div class="def-item"><div class="def-icon">2️⃣</div><div><strong>Donner le système d'étude</strong><p>Ex : le skieur et son équipement</p></div></div>
+    <div class="def-item"><div class="def-icon">3️⃣</div><div><strong>Bilan des forces + Principe d'inertie</strong><p>Lister les forces, dire si elles se compensent, en déduire le mouvement</p></div></div>
+    <div class="def-item"><div class="def-icon">4️⃣</div><div><strong>Conclure</strong><p>Relier le bilan des forces au mouvement observé</p></div></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ QUIZ ═══ -->
+
+<section class="section" id="quiz1">
+  <div class="section-label">● Entraîne-toi</div>
+  <h2>Quiz – Es-tu prête Anaëlle ?</h2>
+
+  <div class="quiz-block" id="quizContainer">
+    <h4>🧠 Quiz de révision</h4>
+    <p class="quiz-subtitle">15 questions pour vérifier tes connaissances</p>
+    <div class="quiz-progress" id="quizProgress"></div>
+    <div id="quizContent">
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Question suivante →</button>
+    </div>
+    <div class="quiz-score" id="quizScore">
+      <div class="score-number" id="scoreNumber"></div>
+      <p id="scoreMessage"></p>
+      <button class="quiz-restart" onclick="startQuiz()">🔄 Recommencer</button>
+    </div>
+  </div>
+
+  <h3 style="margin-top:40px">🔗 Jeu d'association</h3>
+  <div class="match-game">
+    <p style="font-size:14px;color:#8b8da3;margin-bottom:14px">Clique sur un élément à gauche, puis sur son correspondant à droite :</p>
+    <div class="match-pairs">
+      <div class="match-left" id="matchLeft"></div>
+      <div class="match-arrow">⟷</div>
+      <div class="match-right" id="matchRight"></div>
+    </div>
+    <div class="match-score" id="matchScore"></div>
+    <button class="chrono-btn" onclick="initMatchGame()" style="margin-top:14px">🔄 Recommencer</button>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ EXERCICES ═══ -->
+
+<section class="section" id="exercices">
+  <div class="section-label">● S'entraîner</div>
+  <h2>Exercices type contrôle</h2>
+
+  <p>Essaie de faire chaque exercice sur une feuille, puis clique pour voir la correction !</p>
+
+  <!-- EX 1 -->
+
+  <div class="card">
+    <h3 style="color:#6c5ce7;margin-top:0">📝 Exercice 1 – Vitesse moyenne (3 pts)</h3>
+    <p>Un TGV parcourt 450 km entre Paris et Lyon en 2 heures.</p>
+    <p><strong>1.</strong> Calculer la vitesse moyenne du TGV en km/h.</p>
+    <p><strong>2.</strong> Convertir cette vitesse en m/s.</p>
+    <p><strong>3.</strong> Le TGV roule-t-il à vitesse constante durant tout le trajet ? Justifie.</p>
+    <details>
+      <summary>🔓 Voir la correction</summary>
+      <div>
+        <p><strong>1.</strong> v = d / Δt = 450 / 2 = <strong style="color:#00897b">225 km/h</strong></p>
+        <p><strong>2.</strong> v = 225 / 3,6 = <strong style="color:#00897b">62,5 m/s</strong></p>
+        <p><strong>3.</strong> Non, c'est une vitesse <em>moyenne</em>. Le TGV accélère au départ, ralentit à l'arrivée. Sa vitesse instantanée varie.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- EX 2 -->
+
+  <div class="card">
+    <h3 style="color:#6c5ce7;margin-top:0">📝 Exercice 2 – Vecteur vitesse (5 pts)</h3>
+    <p>Lors d'un lancer de balle, on pointe le centre de gravité G à intervalles réguliers de Δt = 40 ms. Échelle : 1,0 cm ↔ 0,25 m. On mesure G₂G₄ = 2,0 cm sur le schéma.</p>
+    <p><strong>1.</strong> Décrire le mouvement si les points se rapprochent lors de la montée.</p>
+    <p><strong>2.</strong> Calculer la distance réelle G₂G₄.</p>
+    <p><strong>3.</strong> Calculer la vitesse v₃ au point G₃.</p>
+    <p><strong>4.</strong> Donner les 4 caractéristiques du vecteur vitesse en G₃.</p>
+    <details>
+      <summary>🔓 Voir la correction</summary>
+      <div>
+        <p><strong>1.</strong> Points rapprochés → vitesse diminue → mouvement <strong style="color:#00897b">curviligne ralenti</strong>.</p>
+        <p><strong>2.</strong> 1,0 cm ↔ 0,25 m donc 2,0 cm ↔ 2,0 × 0,25 / 1,0 = <strong style="color:#00897b">0,50 m</strong></p>
+        <p><strong>3.</strong> v₃ = G₂G₄ / (2 × Δt) = 0,50 / (2 × 40 × 10⁻³) = 0,50 / 0,08 = <strong style="color:#00897b">6,25 m/s</strong></p>
+        <p><strong>4.</strong> Point d'application : G₃ | Direction : tangente à la trajectoire en G₃ | Sens : celui du mouvement | Norme : 6,25 m/s</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- EX 3 -->
+
+  <div class="card">
+    <h3 style="color:#6c5ce7;margin-top:0">📝 Exercice 3 – Force gravitationnelle (3 pts)</h3>
+    <p>La Terre (mT = 5,97 × 10²⁴ kg) et la Lune (mL = 7,35 × 10²² kg) sont séparées de d = 384 400 km. G = 6,67 × 10⁻¹¹ N·m²·kg⁻²</p>
+    <p><strong>1.</strong> Calculer la force gravitationnelle exercée par la Terre sur la Lune.</p>
+    <p><strong>2.</strong> Que vaut la force exercée par la Lune sur la Terre ? Justifier.</p>
+    <details>
+      <summary>🔓 Voir la correction</summary>
+      <div>
+        <p><strong>1.</strong> F = G × (mT × mL) / d²</p>
+        <p>⚠️ d = 384 400 km = 3,844 × 10⁸ m</p>
+        <p>F = 6,67 × 10⁻¹¹ × (5,97 × 10²⁴ × 7,35 × 10²²) / (3,844 × 10⁸)² ≈ <strong style="color:#00897b">1,98 × 10²⁰ N</strong></p>
+        <p><strong>2.</strong> D'après le principe des actions réciproques, F⃗(L/T) = −F⃗(T/L). Même norme (1,98 × 10²⁰ N), même direction, sens opposé.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- EX 4 -->
+
+  <div class="card">
+    <h3 style="color:#6c5ce7;margin-top:0">📝 Exercice 4 – Principe d'inertie (4 pts)</h3>
+    <p>Un patineur glisse sur une patinoire parfaitement lisse (sans frottements) en mouvement rectiligne uniforme.</p>
+    <p><strong>1.</strong> Donner le référentiel et le système.</p>
+    <p><strong>2.</strong> Faire le bilan des forces exercées sur le patineur.</p>
+    <p><strong>3.</strong> Justifier avec le principe d'inertie que ces forces se compensent.</p>
+    <p><strong>4.</strong> Il arrive sur une zone rugueuse (avec frottements). Que se passe-t-il ? Justifier.</p>
+    <details>
+      <summary>🔓 Voir la correction</summary>
+      <div>
+        <p><strong>1.</strong> Référentiel : terrestre. Système : le patineur.</p>
+        <p><strong>2.</strong> Poids P⃗ (vers le bas) + Réaction R⃗ (vers le haut).</p>
+        <p><strong>3.</strong> MRU → d'après le principe d'inertie, les forces se compensent. P⃗ et R⃗ : même direction (verticale), même norme, sens opposés.</p>
+        <p><strong>4.</strong> Nouvelle force : frottement f⃗ (horizontale, opposée au mouvement). Les forces ne se compensent plus → d'après la contraposée du principe d'inertie, le patineur <strong style="color:#00897b">ralentit</strong>.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+
+<div class="footer">
+  <p>Bon courage Anaëlle pour ton contrôle ! 💪 Tu vas assurer !</p>
+</div>
+
+<!-- ═══ SCRIPTS ═══ -->
+
+<script>
+// ═══ CHRONO ═══
+var chronoTimeout = null;
+function runChrono(type, btn) {
+  var canvas = document.getElementById('chronoCanvas');
+  var ball = document.getElementById('chronoBall');
+  var result = document.getElementById('chronoResult');
+
+  var trails = canvas.querySelectorAll('.chrono-trail');
+  for (var i = 0; i < trails.length; i++) trails[i].remove();
+  if (chronoTimeout) clearTimeout(chronoTimeout);
+
+  var btns = document.querySelectorAll('.chrono-btn');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+  btn.classList.add('active');
+
+  var maxX = canvas.offsetWidth - 30;
+  var positions = [];
+  var numPoints = 10;
+
+  if (type === 'uniforme') {
+    var step = (maxX - 20) / numPoints;
+    for (var i = 0; i <= numPoints; i++) positions.push(20 + i * step);
+    result.innerHTML = '✅ <strong>Mouvement rectiligne uniforme</strong> : les points sont <strong style="color:#00897b">régulièrement espacés</strong>. La vitesse est constante.';
+  } else if (type === 'accelere') {
+    for (var i = 0; i <= numPoints; i++) {
+      var t = i / numPoints;
+      positions.push(20 + t * t * (maxX - 20));
+    }
+    result.innerHTML = '✅ <strong>Mouvement rectiligne accéléré</strong> : les points sont <strong style="color:#00897b">de plus en plus espacés</strong>. La vitesse augmente.';
+  } else {
+    for (var i = 0; i <= numPoints; i++) {
+      var t = i / numPoints;
+      positions.push(20 + (1 - Math.pow(1 - t, 2)) * (maxX - 20));
+    }
+    result.innerHTML = '✅ <strong>Mouvement rectiligne ralenti</strong> : les points sont <strong style="color:#00897b">de plus en plus rapprochés</strong>. La vitesse diminue.';
+  }
+
+  var currentStep = 0;
+  function animate() {
+    if (currentStep <= numPoints) {
+      ball.style.left = positions[currentStep] + 'px';
+      var trail = document.createElement('div');
+      trail.className = 'chrono-trail';
+      trail.style.left = (positions[currentStep] + 4) + 'px';
+      canvas.appendChild(trail);
+      currentStep++;
+      chronoTimeout = setTimeout(animate, 280);
+    }
+  }
+  ball.style.left = '20px';
+  animate();
+}
+
+// ═══ FORCE INFO ═══
+function showForceInfo(type) {
+  var info = document.getElementById('forceInfo');
+  if (type === 'poids') {
+    info.innerHTML = '🔴 <strong style="color:#e17055">Le Poids P⃗</strong> — Force exercée par la Terre. Direction : verticale. Sens : vers le bas. Point d\'application : centre de gravité G. Norme : P = m × g.';
+    info.style.background = '#fde8e2';
+  } else if (type === 'reaction') {
+    info.innerHTML = '🟢 <strong style="color:#00b894">La Réaction R⃗</strong> — Force exercée par le sol sur l\'objet. Direction : perpendiculaire au sol. Sens : vers le haut. Point d\'application : surface de contact.';
+    info.style.background = '#e6f9f1';
+  } else {
+    info.innerHTML = '🟡 <strong style="color:#f39c12">Le Frottement f⃗</strong> — Force exercée par le sol/l\'air. Direction : parallèle au déplacement. Sens : opposé au mouvement. Elle freine l\'objet.';
+    info.style.background = '#fef9e7';
+  }
+}
+
+// ═══ QUIZ ═══
+var quizData = [
+  { q: "Qu'est-ce qu'un référentiel ?", opts: ["Un instrument de mesure", "Un objet de référence pour étudier le mouvement", "La vitesse d'un objet", "Un type de trajectoire"], correct: 1, expl: "Le référentiel est l'objet de référence par rapport auquel on étudie le mouvement." },
+  { q: "Le mouvement dépend-il du référentiel choisi ?", opts: ["Non, il est toujours le même", "Oui, il dépend du référentiel", "Seulement pour les trajectoires circulaires"], correct: 1, expl: "Le mouvement dépend toujours du référentiel choisi !" },
+  { q: "Points qui se rapprochent sur une chronophotographie =", opts: ["Mouvement uniforme", "Mouvement accéléré", "Mouvement ralenti"], correct: 2, expl: "Points rapprochés = distance qui diminue = vitesse qui diminue = mouvement ralenti." },
+  { q: "Points régulièrement espacés =", opts: ["Accéléré", "Ralenti", "Uniforme"], correct: 2, expl: "Espacement régulier = vitesse constante = mouvement uniforme." },
+  { q: "La formule de la vitesse moyenne est :", opts: ["v = d × Δt", "v = d / Δt", "v = Δt / d", "v = d² / Δt"], correct: 1, expl: "v = d / Δt avec d en mètres et Δt en secondes." },
+  { q: "Pour convertir 20 m/s en km/h :", opts: ["20 / 3,6 = 5,6 km/h", "20 × 3,6 = 72 km/h", "20 × 60 = 1200 km/h"], correct: 1, expl: "m/s → km/h : on multiplie par 3,6. Donc 20 × 3,6 = 72 km/h." },
+  { q: "Le vecteur vitesse en Gᵢ est :", opts: ["Perpendiculaire à la trajectoire", "Tangent à la trajectoire en Gᵢ", "Toujours vertical"], correct: 1, expl: "Le vecteur vitesse est toujours tangent à la trajectoire au point considéré." },
+  { q: "Une action mécanique peut :", opts: ["Modifier la vitesse uniquement", "Modifier la trajectoire uniquement", "Modifier vitesse ET/OU trajectoire, ou déformer"], correct: 2, expl: "Elle peut modifier la vitesse, la trajectoire, ou déformer l'objet." },
+  { q: "Le poids se calcule avec :", opts: ["P = m / g", "P = m × g", "P = G × m / d²"], correct: 1, expl: "P = m × g avec m en kg et g ≈ 9,81 N/kg." },
+  { q: "L'unité du poids est :", opts: ["Le kilogramme (kg)", "Le Newton (N)", "Le m/s"], correct: 1, expl: "Le poids est en Newton (N). Le kg c'est la masse !" },
+  { q: "Si A exerce une force sur B, alors B exerce sur A :", opts: ["Rien du tout", "Une force opposée (même norme, sens opposé)", "La même force dans le même sens"], correct: 1, expl: "F⃗(A/B) = −F⃗(B/A) : même norme, même direction, sens opposés." },
+  { q: "Si les forces se compensent, l'objet est :", opts: ["En accélération", "Au repos ou en MRU", "En train de ralentir"], correct: 1, expl: "Principe d'inertie : forces compensées → repos ou MRU." },
+  { q: "Un objet qui accélère a des forces qui :", opts: ["Se compensent", "Ne se compensent pas", "Sont inexistantes"], correct: 1, expl: "Accélération = forces non compensées (contraposée du principe d'inertie)." },
+  { q: "La force gravitationnelle dépend de :", opts: ["Les masses et la distance", "Seulement les masses", "Seulement la distance"], correct: 0, expl: "F = G × (mA × mB) / d². Elle dépend des masses ET de la distance." },
+  { q: "Un livre posé sur une table est immobile. Donc :", opts: ["Aucune force ne s'exerce", "Les forces se compensent (P et R)", "Seul le poids s'exerce"], correct: 1, expl: "Repos → forces compensées : le poids P⃗ et la réaction R⃗ se compensent." }
+];
+
+var currentQ = 0, score = 0, answered = false;
+
+function startQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('quizScore').classList.remove('show');
+  document.getElementById('quizContent').style.display = 'block';
+  var prog = document.getElementById('quizProgress');
+  prog.innerHTML = '';
+  for (var i = 0; i < quizData.length; i++) {
+    var pip = document.createElement('div');
+    pip.className = 'pip';
+    pip.id = 'pip-' + i;
+    prog.appendChild(pip);
+  }
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+  var data = quizData[currentQ];
+  document.getElementById('quizQuestion').textContent = (currentQ + 1) + '. ' + data.q;
+  var optsDiv = document.getElementById('quizOptions');
+  optsDiv.innerHTML = '';
+  for (var i = 0; i < data.opts.length; i++) {
+    var btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = data.opts[i];
+    btn.setAttribute('data-idx', i);
+    btn.onclick = function() { checkAnswer(parseInt(this.getAttribute('data-idx'))); };
+    optsDiv.appendChild(btn);
+  }
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizNext').className = 'quiz-next';
+  document.getElementById('pip-' + currentQ).className = 'pip active';
+}
+
+function checkAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  var data = quizData[currentQ];
+  var btns = document.querySelectorAll('.quiz-option');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].disabled = true;
+    if (i === data.correct) btns[i].classList.add('correct');
+    if (i === idx && idx !== data.correct) btns[i].classList.add('wrong');
+  }
+  var fb = document.getElementById('quizFeedback');
+  var pip = document.getElementById('pip-' + currentQ);
+  if (idx === data.correct) {
+    score++;
+    fb.className = 'quiz-feedback correct-fb show';
+    fb.innerHTML = '✅ Correct ! ' + data.expl;
+    pip.className = 'pip done';
+  } else {
+    fb.className = 'quiz-feedback wrong-fb show';
+    fb.innerHTML = '❌ Pas tout à fait. ' + data.expl;
+    pip.className = 'pip wrong';
+  }
+  document.getElementById('quizNext').className = 'quiz-next show';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= quizData.length) {
+    document.getElementById('quizContent').style.display = 'none';
+    var scoreDiv = document.getElementById('quizScore');
+    scoreDiv.classList.add('show');
+    document.getElementById('scoreNumber').textContent = score + ' / ' + quizData.length;
+    var pct = score / quizData.length;
+    var msg = '';
+    if (pct >= 0.9) msg = '🏆 Excellent Anaëlle ! Tu maîtrises parfaitement ce chapitre !';
+    else if (pct >= 0.7) msg = '👏 Très bien Anaëlle ! Encore quelques révisions et c\'est parfait.';
+    else if (pct >= 0.5) msg = '💪 Pas mal Anaëlle ! Relis bien le cours sur les points difficiles.';
+    else msg = '📖 Anaëlle, il faut revoir le cours. Relis les « À retenir » et recommence !';
+    document.getElementById('scoreMessage').textContent = msg;
+  } else {
+    showQuestion();
+  }
+}
+
+startQuiz();
+
+// ═══ MATCH GAME ═══
+var matchData = [
+  { left: 'Mouvement uniforme', right: 'Vitesse constante' },
+  { left: 'Mouvement accéléré', right: 'Vitesse qui augmente' },
+  { left: 'Mouvement ralenti', right: 'Vitesse qui diminue' },
+  { left: 'Trajectoire rectiligne', right: 'Ligne droite' },
+  { left: 'Trajectoire circulaire', right: 'Cercle ou arc de cercle' },
+  { left: 'Trajectoire curviligne', right: 'Courbe quelconque' }
+];
+
+var selectedLeft = null, matchedCount = 0;
+
+function initMatchGame() {
+  selectedLeft = null;
+  matchedCount = 0;
+  var leftDiv = document.getElementById('matchLeft');
+  var rightDiv = document.getElementById('matchRight');
+  leftDiv.innerHTML = '';
+  rightDiv.innerHTML = '';
+  document.getElementById('matchScore').textContent = '';
+
+  var shuffled = matchData.slice().sort(function() { return Math.random() - 0.5; });
+
+  for (var i = 0; i < matchData.length; i++) {
+    var el = document.createElement('div');
+    el.className = 'match-item match-item-left';
+    el.textContent = matchData[i].left;
+    el.setAttribute('data-idx', i);
+    el.onclick = function() {
+      var idx = parseInt(this.getAttribute('data-idx'));
+      selectLeft(this, idx);
+    };
+    leftDiv.appendChild(el);
+  }
+
+  for (var i = 0; i < shuffled.length; i++) {
+    var origIdx = -1;
+    for (var j = 0; j < matchData.length; j++) {
+      if (matchData[j].right === shuffled[i].right) { origIdx = j; break; }
+    }
+    var el = document.createElement('div');
+    el.className = 'match-item match-item-right';
+    el.textContent = shuffled[i].right;
+    el.setAttribute('data-idx', origIdx);
+    el.onclick = function() {
+      var idx = parseInt(this.getAttribute('data-idx'));
+      selectRight(this, idx);
+    };
+    rightDiv.appendChild(el);
+  }
+}
+
+function selectLeft(el, idx) {
+  if (el.classList.contains('matched-ok')) return;
+  var items = document.querySelectorAll('.match-item-left');
+  for (var i = 0; i < items.length; i++) items[i].classList.remove('selected');
+  el.classList.add('selected');
+  selectedLeft = idx;
+}
+
+function selectRight(el, idx) {
+  if (el.classList.contains('matched-ok') || selectedLeft === null) return;
+  if (selectedLeft === idx) {
+    el.classList.add('matched-ok');
+    var leftEl = document.querySelector('.match-item-left[data-idx="' + selectedLeft + '"]');
+    leftEl.classList.add('matched-ok');
+    matchedCount++;
+    selectedLeft = null;
+    if (matchedCount === matchData.length) {
+      document.getElementById('matchScore').innerHTML = '🎉 <strong style="color:#00b894">Bravo Anaëlle !</strong> Tu as tout associé correctement !';
+    }
+  } else {
+    el.classList.add('matched-fail');
+    setTimeout(function() { el.classList.remove('matched-fail'); }, 350);
+  }
+}
+
+initMatchGame();
+</script>
+
+</body>
+</html>
